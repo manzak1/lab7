@@ -15,6 +15,7 @@ router = APIRouter()
     responses={404: {"detail": "User not found"}}
 )
 async def get_user(user_id: int):
+    """Получить пользователя по ID."""
     q = select(User).where(User.id == user_id)
 
     with Database() as db:
